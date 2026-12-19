@@ -1,14 +1,6 @@
 # Raport de proiect - Clasificarea binara
 ## Controlul calitatii intr-o fabrica inteligenta
 
-### 1. Identificarea lucrarii
-
-- Nume si prenume: Grosu Claudiu-Ionut
-- Grupa: 331AB
-- Cont Kaggle: claudiuionutgrosu
-
----
-
 ### 2. Analiza datelor si Preprocesarea datelor   
 
 Problema urmareste anticiparea defectelor la controlul final al pieselor dintr-o fabrica pe baza masuratorilor din procesul de productie. Variabila tinta este coloana defect, cu valorile 0 pentru piesa conforma si 1 pentru piesa defecta.
