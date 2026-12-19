@@ -1,7 +1,7 @@
 # Raport de proiect - Clasificarea binara
 ## Controlul calitatii intr-o fabrica inteligenta
 
-### 2. Analiza datelor si Preprocesarea datelor   
+### 1. Analiza datelor si Preprocesarea datelor   
 
 Problema urmareste anticiparea defectelor la controlul final al pieselor dintr-o fabrica pe baza masuratorilor din procesul de productie. Variabila tinta este coloana defect, cu valorile 0 pentru piesa conforma si 1 pentru piesa defecta.
 
@@ -26,7 +26,7 @@ Evitarea scurgerii de informatie: Impartirea datelor in antrenare si validare a 
 
 ---
 
-### 3. Metoda propusa
+### 2. Metoda propusa
 
 Deoarece relatia dintre masuratori si aparitia defectului este neliniara, in special prin interactiunea dintre temperatura si presiune, am testat mai intai un model SVM cu nucleu polinomial de gradul 3. Aceasta prima varianta a obtinut 95,39% pe X_train si scorul public 0,95833 pe Kaggle.
 
@@ -44,7 +44,7 @@ Validarea a ales configuratia optima: degree = 3, threshold = 1.5*mean, care pas
 
 ---
 
-### 4. Validarea si rezultatele
+### 3. Validarea si rezultatele
 
 Am evaluat solutia folosind metrica accuracy, atat pe o impartire stratificata 80% antrenare cu 8.000 de piese si 20% validare cu 2.000 de piese, cat si prin validare incrucisata stratificata in 5 pliuri cu StratifiedKFold si random_state = 42.
 
@@ -74,7 +74,7 @@ Tabel de sinteza a rezultatelor:
 
 ---
 
-### 5. Concluzii si reproductibilitate
+### 4. Concluzii si reproductibilitate
 
 - Ce a functionat cel mai bine: Eliminarea celor 5 coloane de zgomot, aplicarea transformarii Yeo-Johnson inainte de imputarea cu KNNImputer si filtrarea termenilor polinomiali de grad 3 cu regularizare L1, pastrand doar cei 10 termeni relevanti din 164 inainte de ansamblul dintre SVM si Regresia Logistica. Acesti pasi au urcat scorul pe Kaggle de la 0,95833 la 0,96166 fara suprainvatare.
 - Dificultati intalnite: Prezenta simultana a valorilor lipsa pe 5 coloane, asimetria puternica de pe vibratii_mm_s si faptul ca variabile precum temperatura si presiunea devin relevante abia prin interactiunea lor neliniara, nu analizate separat.
